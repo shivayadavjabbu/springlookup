@@ -1,6 +1,7 @@
 package com.lookup.springlookup.scopelab;
 
 import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.beans.factory.support.ScopeNotActiveException;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -11,18 +12,21 @@ public class ScopeController {
 	private final PrototypeBean prototypeBean; 
 	private final ObjectProvider<PrototypeBean> prototypeProvider; 
 	private final RequestBean requestBean;
+	private final AsyncService asyncService;
 	
 	
 	public ScopeController(
 			SingletonBean singletonBean, 
 			PrototypeBean prototypeBean,
 			RequestBean requestBean, 
-			ObjectProvider<PrototypeBean> prototypeProvider) {
+			ObjectProvider<PrototypeBean> prototypeProvider,
+			AsyncService asyncService) {
 
 		this.singletonBean = singletonBean;
 		this.prototypeBean = prototypeBean;
 		this.requestBean = requestBean;
 		this.prototypeProvider = prototypeProvider; 
+		this.asyncService = asyncService; 
 	} 
 	
 	
@@ -41,8 +45,16 @@ public class ScopeController {
     }
 	
 	
-	
-	
-	
-	
+	 @GetMapping("/async-scope")
+	 public String asyncScope() {
+
+		 try {
+			 asyncService.asyncMethod();
+		 }catch(ScopeNotActiveException e) {
+			 e.printStackTrace(); 
+		 }
+	     
+
+	     return "Async triggered";
+	 }
 }
