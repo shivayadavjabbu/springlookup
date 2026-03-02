@@ -22,7 +22,19 @@ public class InnerService {
 		
 		throw new RuntimeException("Inner failed"); 
 		
+	}
+	
+	//here the exception is handled so even it throws the exception is will not roll back because the
+	// exception is handled and transaction thinks it is part of logic. 
+	//It only stops the transaction when the custom exception is not handled.
+	//But when we write the custom exception and wants to roll back then 
+	// we need add rollbackfor= Exception.class
+	@Transactional
+	public void checkedException() throws CustomCheckedException {
 		
+		userRepository.save(new UserEntity("Checked"));
+		
+		throw new CustomCheckedException("checked failure");
 	}
 }
 

@@ -17,7 +17,7 @@ public class OuterService {
 	
 	@Transactional
 	public void saveOuter() {
-		userRepository.save(new UserEntity("Outer")); 
+//		userRepository.save(new UserEntity("Outer")); 
 		
 		try {
 			innerService.saveInner();
@@ -25,6 +25,13 @@ public class OuterService {
 			 System.out.println("Inner failed");
 		}
 		System.out.println("Outer completed");
+		
+		
+		try {
+			innerService.checkedException();
+		} catch (Exception e) {
+			System.out.println("Caught the custom exception");
+		}
 	}
 	
 }
