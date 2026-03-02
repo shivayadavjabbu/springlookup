@@ -8,6 +8,7 @@ public class CustomBeanPostProcessor implements BeanPostProcessor {
 
 	public Object postProcessBeforeInitialization(Object bean, String beanName){
 	
+		
 		if(beanName.equals("lifeCycleExplorer")) {
 			 System.out.println("🔵 Before Initialization: " + beanName);
 		}
