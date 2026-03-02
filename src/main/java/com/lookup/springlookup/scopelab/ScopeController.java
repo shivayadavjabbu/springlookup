@@ -4,6 +4,7 @@ import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.support.ScopeNotActiveException;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.context.request.RequestContextHolder;
 
 @RestController
 public class ScopeController {
@@ -47,6 +48,8 @@ public class ScopeController {
 	
 	 @GetMapping("/async-scope")
 	 public String asyncScope() {
+		 System.out.println("RequestAttributes in controller -> "
+			        + RequestContextHolder.getRequestAttributes());
 
 		 try {
 			 asyncService.asyncMethod();
