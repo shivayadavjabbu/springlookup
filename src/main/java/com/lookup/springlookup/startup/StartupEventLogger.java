@@ -8,10 +8,10 @@ public class StartupEventLogger implements ApplicationListener<ApplicationEvent>
 	@Override
 	public void onApplicationEvent(ApplicationEvent event) {
 		
-		System.out.println("--------------------");
+		System.out.println("------------------------------------------------------");
 		System.out.println("Event thread "+ event.getClass().getSimpleName()); 
-		System.err.println("THREAD" + Thread.currentThread().getName());
-		System.out.println("--------------------");
+		System.err.println("THREAD " + Thread.currentThread().getName());
+		System.out.println("--------------------------------------------------------");
 	}
 
 	
