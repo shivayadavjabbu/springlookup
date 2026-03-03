@@ -6,7 +6,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class CustomBeanPostProcessor implements BeanPostProcessor {
 
-	public Object postProcessBeforeInitialization(Object bean, String beanName){
+	public Object postProcessBeforeInitialization(Object bean, String beanName) {
 	
 		
 		if(beanName.equals("lifeCycleExplorer")) {
