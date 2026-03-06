@@ -3,6 +3,8 @@ package com.lookup.springlookup.transactionlab;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.lookup.springlookup.entity.UserRepository;
+
 @Service
 public class OuterService {
 	private final UserRepository userRepository; 
@@ -32,6 +34,7 @@ public class OuterService {
 		} catch (Exception e) {
 			System.out.println("Caught the custom exception");
 		}
+		
 	}
 	
 }

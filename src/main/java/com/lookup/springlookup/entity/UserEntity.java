@@ -1,4 +1,4 @@
-package com.lookup.springlookup.transactionlab;
+package com.lookup.springlookup.entity;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
