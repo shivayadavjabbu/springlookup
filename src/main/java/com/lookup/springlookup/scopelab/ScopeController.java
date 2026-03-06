@@ -1,10 +1,13 @@
 package com.lookup.springlookup.scopelab;
 
+
+
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.support.ScopeNotActiveException;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.context.request.RequestContextHolder;
+
 
 @RestController
 public class ScopeController {
@@ -14,6 +17,7 @@ public class ScopeController {
 	private final ObjectProvider<PrototypeBean> prototypeProvider; 
 	private final RequestBean requestBean;
 	private final AsyncService asyncService;
+
 	
 	
 	public ScopeController(
